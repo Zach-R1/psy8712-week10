@@ -15,9 +15,18 @@ gss_tbl <- haven::read_sav("../data/GSS2016.sav", user_na = TRUE) %>%
 # Visualization
 gss_tbl %>%
   ggplot(aes(mosthrs)) + 
-  geom_histogram(fill = "steelblue") # Added blue fill color becuase it's easier on the eyes than the defualt.
+  geom_histogram(fill = "steelblue") # Added blue fill color because it's easier on the eyes than the default.
 
 # Analysis
+for (m in c("lm", "enet", "rf", "xgbTree")) { # loop through models
+  train(mosthrs ~ ., gss_tbl, method = m, # pass looped models to method as m
+        trControl = trainControl(method = "cv", number = 10), # Add 10-fold CV
+        preProcess = "medianImpute",
+        ) # Median impute any missing data
+}
+# Find a way to add split and solve NA.fail issue
+
 
 
 # Publication
+#NEEDS TO BE SINGLE LOOP
