@@ -1,0 +1,5 @@
+algo,cv_rsq,ho_rsq
+lm,.03,
+elastic_net,.46,.42
+rf,.62,.56
+xgb,.62,.56
